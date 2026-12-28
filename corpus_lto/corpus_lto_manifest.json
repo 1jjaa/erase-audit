@@ -1,0 +1,38 @@
+{
+  "schema_version": "erase-audit-v2-lto-corpus/2.0.0",
+  "include_dir": "corpus_lto",
+  "host_extra_link_flags": ["-Wl,--wrap=free"],
+  "source_files": [
+    "corpus_lto/lto_helpers.c",
+    "corpus_lto/crypto_wipe.c",
+    "corpus_lto/can_frame_guard.c",
+    "corpus_lto/ringbuf_dma.c",
+    "corpus_lto/tlv_parser.c",
+    "corpus_lto/safe_controls.c",
+    "corpus_lto/caller_driver.c"
+  ],
+  "functions": [
+    {"id": "M01", "fn": "m01_lto_cross_tu_memset_helper", "module": "crypto_wipe.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-14", "runtime_mode": "secret_bytes", "helper_callee": "helper_zeroize_plain"},
+    {"id": "M02", "fn": "m02_lto_cross_tu_loop_wipe_helper", "module": "crypto_wipe.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-14", "runtime_mode": "secret_bytes", "helper_callee": "helper_zeroize_loop"},
+    {"id": "M03", "fn": "m03_local_memset_dse", "module": "crypto_wipe.c", "role": "SINGLE_TU_VULN", "cwe": "CWE-14", "runtime_mode": "secret_bytes", "helper_callee": null},
+
+    {"id": "M04", "fn": "m04_lto_can_add_helper_overflow", "module": "can_frame_guard.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": "helper_add_signed"},
+    {"id": "M05", "fn": "m05_lto_can_seq_abs_helper_intmin", "module": "can_frame_guard.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": "helper_signed_abs"},
+    {"id": "M06", "fn": "m06_local_can_signed_add_overflow", "module": "can_frame_guard.c", "role": "SINGLE_TU_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": null},
+
+    {"id": "M07", "fn": "m07_lto_ring_mul_helper_overflow", "module": "ringbuf_dma.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": "helper_mul_signed"},
+    {"id": "M08", "fn": "m08_lto_dma_post_deref_helper_null", "module": "ringbuf_dma.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-476", "runtime_mode": "asm_only_null", "helper_callee": "helper_read_dev_id"},
+    {"id": "M09", "fn": "m09_lto_nonnull_copy_helper_null", "module": "ringbuf_dma.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-476", "runtime_mode": "expect_neg1", "helper_callee": "helper_copy_bytes"},
+    {"id": "M10", "fn": "m10_local_dma_stride_overflow", "module": "ringbuf_dma.c", "role": "SINGLE_TU_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": null},
+
+    {"id": "M11", "fn": "m11_lto_auth_memcmp_helper_null", "module": "tlv_parser.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-476", "runtime_mode": "expect_neg1", "helper_callee": "helper_compare_bytes"},
+    {"id": "M12", "fn": "m12_lto_tlv_stride_helper_overflow", "module": "tlv_parser.c", "role": "LTO_ONLY_VULN", "cwe": "CWE-190", "runtime_mode": "expect_neg1", "helper_callee": "helper_add_stride4"},
+
+    {"id": "S01", "fn": "s01_lto_safe_volatile_wipe_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "secret_bytes", "helper_callee": "helper_zeroize_volatile"},
+    {"id": "S02", "fn": "s02_lto_safe_fnptr_wipe_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "secret_bytes", "helper_callee": "helper_zeroize_fnptr"},
+    {"id": "S03", "fn": "s03_lto_safe_add_precheck_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "expect_neg1", "helper_callee": "helper_safe_add_check"},
+    {"id": "S04", "fn": "s04_lto_safe_mul_builtin_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "expect_neg1", "helper_callee": "helper_safe_mul_check"},
+    {"id": "S05", "fn": "s05_lto_safe_null_before_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "expect_neg1", "helper_callee": "helper_read_dev_id"},
+    {"id": "S06", "fn": "s06_lto_safe_intmin_before_helper", "module": "safe_controls.c", "role": "SAFE_CONTROL", "cwe": "SAFE-CTRL", "runtime_mode": "expect_neg1", "helper_callee": "helper_signed_abs"}
+  ]
+}

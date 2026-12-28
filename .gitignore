@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.o
+*.exe
+*.elf
+*.out
+scan_report.json
+.pytest_cache/
